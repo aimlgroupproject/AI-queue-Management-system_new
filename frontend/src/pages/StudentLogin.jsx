@@ -174,7 +174,7 @@ export default function StudentLogin() {
                 <div style={styles.cardLabel}>ENROLLMENT NUMBER</div>
                 <input
                     style={styles.input}
-                    placeholder="e.g. DY2021001"
+                    placeholder="e.g. 200000000"
                     value={enrollment}
                     onChange={function(e) { setEnrollment(e.target.value); }}
                     onKeyDown={function(e) { if (e.key === 'Enter') handleLogin(); }}

@@ -10,7 +10,9 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    if (e) e.preventDefault();
+    
     if (!username.trim() || !password.trim()) {
       setError('Please enter both username and password');
       return;
@@ -18,7 +20,9 @@ export default function AdminLogin() {
     setLoading(true);
     setError('');
     try {
+      console.log("Attempting login:", username.trim().toLowerCase());
       const result = await adminLogin(username.trim().toLowerCase(), password);
+      console.log("Login success:", result);
       localStorage.setItem('admin_token', result.token);
       localStorage.setItem('admin_info', JSON.stringify({
         username: result.username,
@@ -28,7 +32,8 @@ export default function AdminLogin() {
       }));
       navigate('/admin');
     } catch (e) {
-      setError('Invalid username or password');
+      console.log("Login failed:", e);
+      setError(e.message || 'Invalid username or password');
     }
     setLoading(false);
   };
@@ -51,7 +56,7 @@ export default function AdminLogin() {
         <input placeholder="admin"
           value={username}
           onChange={e => setUsername(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && handleLogin()}
+          onKeyDown={e => e.key === 'Enter' && handleLogin(e)}
           autoFocus />
 
         <label>Password</label>
@@ -61,7 +66,7 @@ export default function AdminLogin() {
             placeholder="Enter password"
             value={password}
             onChange={e => setPassword(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleLogin()}
+            onKeyDown={e => e.key === 'Enter' && handleLogin(e)}
           />
           <button
             type="button"
@@ -78,12 +83,12 @@ export default function AdminLogin() {
 
         {error && <div className="msg msg-r">{error}</div>}
 
-        <button className="btn btn-primary" onClick={handleLogin}
+        <button type="button" className="btn btn-primary" onClick={handleLogin}
           disabled={loading}>
           {loading ? '🔄 Logging in...' : '🔓 Login'}
         </button>
 
-        <button className="btn btn-ghost" onClick={() => navigate('/')}>
+        <button type="button" className="btn btn-ghost" onClick={() => navigate('/')}>
           ← Back to Student Portal
         </button>
       </div>
