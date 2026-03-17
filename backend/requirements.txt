@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+python-jose
+passlib==1.7.4
+requests
+apscheduler
+python-multipart
+pydantic
+python-dotenv
+bcrypt==4.0.1
+cryptography

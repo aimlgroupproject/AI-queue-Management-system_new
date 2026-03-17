@@ -5,7 +5,7 @@ import notifications
 from datetime import datetime, date, timedelta
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from database import engine, get_db
+from database import SessionLocal, engine, get_db
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel
@@ -382,6 +382,12 @@ def join_queue(enrollment_no: str, service: str,
     db.refresh(entry)
 
     # Send SMS
+    # Send SMS
+    print(f"[DEBUG] Calling notify — name:{student.name} phone:{student.phone} token:{token}")
+    notifications.notify_token_issued(
+        student.name, student.phone, token, service, eta, dept_info
+    )
+    print(f"[DEBUG] notify call finished")
     notifications.notify_token_issued(
         student.name, student.phone, token, service, eta, dept_info
     )
